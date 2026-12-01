@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AQVÈ — Sunglasses, made for the light</title>
+<meta name="description" content="AQVÈ designs polarized, UV400 sunglasses with considered shapes and honest prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#f4efe6; --paper:#fbf8f2; --ink:#14110f; --muted:#6b645b; --line:#e2dacb;
+  --accent:#b8793a; --accent-d:#8f5a24; --ok:#2f6b4f;
+  --display:'Cormorant Garamond',Georgia,serif; --body:'Inter',system-ui,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--ivory);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.brand{font-family:var(--body);font-weight:600;letter-spacing:.38em;font-size:1.25rem}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-d);font-weight:600}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.05}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.6rem;border-radius:999px;background:var(--ink);color:var(--ivory);font-weight:500;font-size:.9rem;transition:.2s}
+.btn:hover{background:var(--accent-d)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--ivory)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* announcement + header */
+.announce{background:var(--ink);color:var(--ivory);text-align:center;font-size:.78rem;padding:.55rem 1rem;letter-spacing:.04em}
+header{position:sticky;top:0;z-index:40;background:rgba(244,239,230,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav ul{display:flex;gap:2rem;list-style:none;font-size:.88rem}
+.nav ul a:hover{color:var(--accent-d)}
+.nav-actions{display:flex;gap:.4rem;align-items:center}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:.2s}
+.icon-btn:hover{background:var(--line)}
+.badge{position:absolute;top:2px;right:0;background:var(--accent);color:#fff;font-size:.65rem;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-weight:600;padding:0 4px}
+.menu-btn{display:none}
+@media(max-width:760px){.nav ul{display:none}.menu-btn{display:grid}}
+.mobile-nav{display:none;border-top:1px solid var(--line);padding:1rem 20px;background:var(--ivory)}
+.mobile-nav.open{display:grid;gap:.9rem}
+
+/* hero */
+.hero{padding:4rem 0 3rem;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:clamp(3rem,7vw,6rem);margin:1rem 0 1.2rem}
+.hero h1 em{color:var(--accent-d)}
+.hero p{max-width:440px;color:var(--muted);font-size:1.05rem;margin-bottom:2rem}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2.5rem;font-size:.82rem;color:var(--muted)}
+.hero-stats b{display:block;font-family:var(--display);font-size:1.8rem;color:var(--ink);font-weight:500}
+.hero-art{position:relative;aspect-ratio:1;border-radius:50% 50% var(--r) var(--r);background:radial-gradient(circle at 50% 35%,#f6c98f 0,#e29a52 45%,#b8793a 100%);display:grid;place-items:center;overflow:hidden}
+.hero-art .sun{position:absolute;width:42%;aspect-ratio:1;border-radius:50%;background:#fff3d6;top:10%;right:12%;opacity:.85;filter:blur(1px)}
+.hero-art svg{width:88%;position:relative;transform:rotate(-6deg);filter:drop-shadow(0 20px 18px rgba(20,17,15,.3));transition:transform .6s}
+.hero-art:hover svg{transform:rotate(-2deg) scale(1.04)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-art{max-width:480px;margin-inline:auto;width:100%}}
+
+/* marquee */
+.strip{border-block:1px solid var(--line);background:var(--paper);overflow:hidden;white-space:nowrap}
+.strip-inner{display:inline-flex;gap:3rem;padding:1rem 0;animation:slide 28s linear infinite;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.strip-inner span::before{content:"✦";color:var(--accent);margin-right:3rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip-inner{animation:none}}
+
+/* shop */
+section{padding:5rem 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.sec-head h2{font-size:clamp(2.2rem,4.5vw,3.4rem)}
+.toolbar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:2rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;flex:1}
+.chip{padding:.5rem 1.05rem;border:1px solid var(--line);border-radius:999px;font-size:.84rem;background:var(--paper);transition:.2s}
+.chip:hover{border-color:var(--ink)}
+.chip.active{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.field{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:.55rem 1rem;font-size:.85rem}
+.field:focus{outline:2px solid var(--accent);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.4rem}
+.card{background:var(--paper);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(20,17,15,.35)}
+.card-img{position:relative;aspect-ratio:5/4;display:grid;place-items:center;cursor:pointer;transition:background .3s}
+.card-img svg{width:82%;transition:transform .35s}
+.card:hover .card-img svg{transform:scale(1.06) rotate(-2deg)}
+.tag{position:absolute;top:.8rem;left:.8rem;background:var(--ink);color:var(--ivory);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .6rem;border-radius:999px}
+.tag.sale{background:var(--accent-d)}
+.quick{position:absolute;bottom:.8rem;right:.8rem;background:var(--paper);font-size:.74rem;padding:.38rem .8rem;border-radius:999px;opacity:0;transform:translateY(6px);transition:.2s}
+.card:hover .quick,.card-img:focus-visible .quick{opacity:1;transform:none}
+@media(hover:none){.quick{opacity:1;transform:none}}
+.card-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.card-top{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.card h3{font-size:1.5rem}
+.shape{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.price{font-weight:600}
+.price s{color:var(--muted);font-weight:400;font-size:.85rem;margin-left:.35rem}
+.swatches{display:flex;gap:.4rem}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);transition:.15s}
+.sw.on{box-shadow:0 0 0 2px var(--ink)}
+.card .btn{margin-top:auto;padding:.7rem 1rem}
+.empty{grid-column:1/-1;text-align:center;padding:3rem 0;color:var(--muted)}
+
+/* features */
+.feat{background:var(--ink);color:var(--ivory)}
+.feat .eyebrow{color:#e0a96a}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.5rem;margin-top:3rem}
+.feat h3{font-size:1.7rem;margin:.9rem 0 .4rem}
+.feat p{color:#b9b1a4;font-size:.92rem}
+.feat .num{font-family:var(--display);font-size:3rem;color:#e0a96a;line-height:1}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+.review{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem}
+.stars{color:var(--accent);letter-spacing:.15em;margin-bottom:.7rem}
+.review p{font-family:var(--display);font-size:1.3rem;line-height:1.3;margin-bottom:1rem}
+.review small{color:var(--muted)}
+
+/* newsletter */
+.news{background:var(--accent);color:#fff;text-align:center}
+.news h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:.6rem 0 .8rem}
+.news p{opacity:.9;margin-bottom:1.6rem}
+.news form{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.news input{padding:.9rem 1.3rem;border-radius:999px;border:0;min-width:min(340px,100%);background:#fff;color:var(--ink)}
+.news .btn{background:var(--ink)}
+.news .eyebrow{color:#fff;opacity:.85}
+.msg{margin-top:1rem;min-height:1.4em;font-size:.9rem}
+
+footer{background:var(--paper);padding:4rem 0 2rem;border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:2rem}
+.foot h4{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1rem;color:var(--muted)}
+.foot ul{list-style:none;display:grid;gap:.55rem;font-size:.9rem}
+.foot a:hover{color:var(--accent-d)}
+.foot p{color:var(--muted);font-size:.9rem;max-width:280px;margin-top:.8rem}
+.legal{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+@media(max-width:720px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+
+/* overlay / drawer / modal */
+.overlay{position:fixed;inset:0;background:rgba(20,17,15,.5);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--paper);z-index:70;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:1.7rem}
+.ship{padding:1rem 1.4rem;border-bottom:1px solid var(--line);font-size:.84rem}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:.5rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.items{flex:1;overflow:auto;padding:.4rem 1.4rem}
+.item{display:grid;grid-template-columns:84px 1fr auto;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);align-items:center}
+.item .thumb{border-radius:10px;aspect-ratio:1;display:grid;place-items:center}
+.item .thumb svg{width:90%}
+.item h4{font-family:var(--display);font-size:1.25rem;font-weight:500}
+.item small{color:var(--muted);display:block}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:.4rem}
+.qty button{width:28px;height:28px;font-size:1rem}
+.qty span{min-width:22px;text-align:center;font-size:.85rem}
+.rm{font-size:.75rem;color:var(--muted);text-decoration:underline;display:block;margin-top:.4rem;margin-left:auto}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--muted)}
+.drawer-foot{padding:1.2rem 1.4rem;border-top:1px solid var(--line);display:grid;gap:.8rem}
+.row{display:flex;justify-content:space-between;font-size:.92rem}
+.row.total{font-weight:600;font-size:1.1rem}
+.promo{display:flex;gap:.5rem}
+.promo input{flex:1;border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;font-size:.85rem;background:#fff;text-transform:uppercase}
+.promo button{padding:.55rem 1.1rem;border:1px solid var(--ink);border-radius:999px;font-size:.82rem}
+.hint{font-size:.78rem;color:var(--muted)}
+.hint.ok{color:var(--ok)}
+
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:1rem;opacity:0;pointer-events:none;transition:.25s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-box{background:var(--paper);border-radius:20px;width:min(900px,100%);max-height:92vh;overflow:auto;position:relative;transform:translateY(14px);transition:.25s}
+.modal.open .modal-box{transform:none}
+.x{position:absolute;top:.9rem;right:.9rem;z-index:2;width:38px;height:38px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center}
+.pd{display:grid;grid-template-columns:1fr 1fr}
+.pd-img{display:grid;place-items:center;padding:2rem;min-height:320px;transition:background .3s}
+.pd-img svg{width:100%}
+.pd-info{padding:2.4rem 2rem;display:flex;flex-direction:column;gap:1rem}
+.pd-info h2{font-size:2.8rem}
+.pd-info .desc{color:var(--muted)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.84rem;list-style:none}
+.specs li::before{content:"✓ ";color:var(--ok);font-weight:600}
+.lbl{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:720px){.pd{grid-template-columns:1fr}.pd-info{padding:1.5rem}}
+.co{padding:2rem;display:grid;grid-template-columns:1.2fr 1fr;gap:2rem}
+@media(max-width:720px){.co{grid-template-columns:1fr;padding:1.4rem}}
+.co h2{font-size:2.2rem;margin-bottom:1rem}
+.form{display:grid;gap:.8rem}
+.form label{font-size:.78rem;color:var(--muted);display:grid;gap:.3rem}
+.form input[type=text],.form input[type=email],.form input[type=tel]{border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;background:#fff}
+.form input:focus{outline:2px solid var(--accent);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.pay{display:flex;gap:.5rem;flex-wrap:wrap}
+.pay label{display:flex;align-items:center;gap:.4rem;border:1px solid var(--line);padding:.55rem .9rem;border-radius:999px;color:var(--ink);cursor:pointer;font-size:.85rem}
+.pay input:checked+span{font-weight:600}
+.summary{background:var(--ivory);border-radius:var(--r);padding:1.2rem;align-self:start;display:grid;gap:.7rem}
+.summary .li{display:flex;justify-content:space-between;font-size:.86rem;gap:1rem}
+.done{padding:3.5rem 2rem;text-align:center}
+.done .tick{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 1.2rem;font-size:1.8rem}
+.done h2{font-size:2.6rem;margin-bottom:.6rem}
+.done p{color:var(--muted);max-width:420px;margin:0 auto 1.6rem}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);background:var(--ink);color:var(--ivory);padding:.8rem 1.4rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:100}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="announce">Free shipping over ₹3,999 · 30-day easy returns · Use code <b>AQVE10</b> for 10% off</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="AQVÈ home">AQVÈ</a>
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#craft">Craft</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchJump" aria-label="Search">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="cartCount" hidden>0</span>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#shop">Shop</a><a href="#craft">Craft</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Winter / Summer '27 Collection</span>
+      <h1>Made for<br>the <em>golden</em> hour.</h1>
+      <p>Polarized, UV400 sunglasses in considered shapes. Hand-finished acetate, mineral-glass lenses, priced without the luxury markup.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#shop">Shop the collection</a>
+        <a class="btn ghost" href="#craft">Our craft</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>UV400</b>full protection</div>
+        <div><b>4.8★</b>from 12k reviews</div>
+        <div><b>2 yr</b>warranty</div>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt"><div class="sun"></div></div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div class="strip-inner" id="strip"></div></div>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">The collection</span><h2>Find your frame</h2></div>
+      <span class="hint" id="resultCount"></span>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="chips" role="tablist" aria-label="Filter by shape"></div>
+      <input class="field" id="search" type="search" placeholder="Search frames…" aria-label="Search frames">
+      <select class="field" id="sort" aria-label="Sort">
+        <option value="feat">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="feat" id="craft">
+  <div class="wrap">
+    <span class="eyebrow">Our craft</span>
+    <h2 style="font-size:clamp(2.2rem,4.5vw,3.4rem);margin-top:.6rem;max-width:620px">Built to see clearly. Designed to be seen in.</h2>
+    <div class="feat-grid">
+      <div><div class="num">01</div><h3>Polarized lenses</h3><p>Cuts glare from water, roads and glass so colors stay true and your eyes stay relaxed.</p></div>
+      <div><div class="num">02</div><h3>Bio-acetate frames</h3><p>Plant-based acetate, cut and polished by hand. Lightweight, hypoallergenic and built to last.</p></div>
+      <div><div class="num">03</div><h3>UV400 protection</h3><p>Blocks 100% of UVA and UVB rays up to 400nm, in every lens tint we make.</p></div>
+      <div><div class="num">04</div><h3>2-year warranty</h3><p>Scratched, loose or snapped? We repair or replace it. No fine print.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Loved by thousands</span><h2>Worn &amp; reviewed</h2></div></div>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>“Lighter than my old designer pair and the polarization is genuinely better on the highway.”</p><small>Rohan M. · Pune · Meridian Aviator</small></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“Everyone asks where I got them. The tortoise Cat-Eye is the best purchase I made this year.”</p><small>Ananya S. · Bengaluru · Soleil Cat-Eye</small></div>
+      <div class="review"><div class="stars">★★★★☆</div><p>“Fast delivery, solid case, and the fit is spot on for a smaller face. Would love more colors.”</p><small>Kabir T. · Delhi · Orbit Round</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Join the list</span>
+    <h2>10% off your first pair</h2>
+    <p>New drops, early access and the occasional good reason to look up.</p>
+    <form id="newsForm" novalidate>
+      <input type="email" id="newsEmail" placeholder="you@email.com" aria-label="Email address" required>
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+    <div class="msg" id="newsMsg" role="status"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><span class="brand">AQVÈ</span><p>Sunglasses designed for the light you actually live in.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="#shop" data-f="Aviator">Aviator</a></li><li><a href="#shop" data-f="Round">Round</a></li><li><a href="#shop" data-f="Cat-eye">Cat-eye</a></li><li><a href="#shop" data-f="Square">Square</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#contact">Shipping</a></li><li><a href="#contact">Returns</a></li><li><a href="#contact">Warranty</a></li><li><a href="#contact">Size guide</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>hello@aqve.example</li><li>Mon–Sat, 10am–7pm IST</li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 AQVÈ. All rights reserved.</span><span>Demo storefront — no real payments are processed.</span></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head"><h3>Your cart</h3><button class="icon-btn" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="ship" id="shipBox"></div>
+  <div class="items" id="items"></div>
+  <div class="drawer-foot" id="cartFoot">
+    <div class="promo"><input id="promoIn" placeholder="Promo code" aria-label="Promo code"><button id="promoBtn">Apply</button></div>
+    <div class="hint" id="promoMsg"></div>
+    <div class="row"><span>Subtotal</span><span id="subT"></span></div>
+    <div class="row" id="discRow" hidden><span>Discount</span><span id="discT"></span></div>
+    <div class="row"><span>Shipping</span><span id="shipT"></span></div>
+    <div class="row total"><span>Total</span><span id="totT"></span></div>
+    <button class="btn block" id="checkoutBtn">Checkout</button>
+  </div>
+</aside>
+
+<div class="modal" id="pModal" role="dialog" aria-modal="true" aria-label="Product details">
+  <div class="modal-box"><button class="x" data-close aria-label="Close">✕</button><div class="pd" id="pdBody"></div></div>
+</div>
+
+<div class="modal" id="coModal" role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="modal-box"><button class="x" data-close aria-label="Close">✕</button><div id="coBody"></div></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const money = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const FREE_SHIP = 3999, SHIP_FEE = 149;
+
+  /* ---------- catalog ---------- */
+  const C = (name, frame, lens, bg) => ({ name, frame, lens, bg });
+  const PRODUCTS = [
+    { id:1, name:'Meridian', shape:'Aviator', price:3490, mrp:4490, tag:'Bestseller', pol:true, rating:4.8,
+      desc:'The classic teardrop, rebuilt in feather-light titanium-alloy wire with a double bridge.',
+      colors:[C('Gold / Olive','#c9a24b','#3d4a2c','#efe3c6'),C('Silver / Smoke','#b9bcc2','#2a2d33','#dfe3e8'),C('Black / Blue mirror','#1b1b1d','#3b62a8','#d7dde8')] },
+    { id:2, name:'Orbit', shape:'Round', price:2990, mrp:2990, tag:'', pol:true, rating:4.7,
+      desc:'Perfectly circular, quietly literary. A thin acetate rim that suits almost every face.',
+      colors:[C('Tortoise / Brown','#7a4a24','#4a2f1d','#f0dcc3'),C('Black / Grey','#16161a','#3a3d44','#e4e1da'),C('Clear / Green','#d8d2c0','#2e5a46','#e2e8d8')] },
+    { id:3, name:'Soleil', shape:'Cat-eye', price:3290, mrp:3990, tag:'Sale', pol:true, rating:4.9,
+      desc:'An upswept, sculpted cat-eye with a gentle lift at the temple. Statement without shouting.',
+      colors:[C('Tortoise / Amber','#7a3f1c','#8a5a22','#f2dcc0'),C('Black / Smoke','#141414','#33353a','#e7e2da'),C('Rose / Pink','#c98a8a','#9a5b66','#f4dcd9')] },
+    { id:4, name:'Corso', shape:'Wayfarer', price:2790, mrp:2790, tag:'', pol:true, rating:4.6,
+      desc:'A bold, slightly trapezoid frame with a confident brow line. Our everyday icon.',
+      colors:[C('Black / Grey','#111113','#383b41','#e3dfd7'),C('Navy / Blue','#1d2a4a','#2d4a7a','#dbe1ec'),C('Havana / Brown','#6b3d1d','#52341f','#efd9bf')] },
+    { id:5, name:'Brut', shape:'Square', price:3190, mrp:3190, tag:'New', pol:true, rating:4.7,
+      desc:'Architectural, softly rounded corners and a flat top. Wide-coverage for strong sun.',
+      colors:[C('Matte Black / Green','#18181a','#2f4a3a','#dde4d9'),C('Sand / Brown','#cdb892','#5a3d26','#efe5d1'),C('Grey / Smoke','#6a6f78','#2c2e34','#e1e3e7')] },
+    { id:6, name:'Halo', shape:'Round', price:3390, mrp:4190, tag:'Sale', pol:true, rating:4.8,
+      desc:'Oversized round with a keyhole-style bridge. Retro without the costume.',
+      colors:[C('Gold / Gradient','#c9a24b','#5b3a1e','#f1e0bf'),C('Black / Violet','#161618','#4d3a6e','#e4dfec')] },
+    { id:7, name:'Vesper', shape:'Aviator', price:3790, mrp:3790, tag:'', pol:true, rating:4.8,
+      desc:'A flatter, more modern aviator with a brow bar. Mirrored lenses for coastal days.',
+      colors:[C('Rose Gold / Mirror','#c58f78','#8a5a6c','#f3e0d8'),C('Gunmetal / Teal','#4a4f58','#2c6a72','#dce6e8')] },
+    { id:8, name:'Marais', shape:'Cat-eye', price:2890, mrp:2890, tag:'', pol:false, rating:4.5,
+      desc:'A softer, smaller cat-eye in glossy acetate. Everyday polish, featherweight.',
+      colors:[C('Burgundy / Wine','#6a1f33','#5a2a3a','#f0dadb'),C('Black / Grey','#141414','#3a3c42','#e6e2db')] },
+    { id:9, name:'Atlas', shape:'Square', price:3590, mrp:4290, tag:'Sale', pol:true, rating:4.6,
+      desc:'An oversized shield-meets-square with a high wrap. Built for the road and the ridge.',
+      colors:[C('Black / Orange mirror','#101012','#c8641e','#efdfcc'),C('Olive / Green','#4a5232','#2f4a30','#e0e4d2')] },
+    { id:10, name:'Piazza', shape:'Wayfarer', price:2690, mrp:2690, tag:'New', pol:false, rating:4.4,
+      desc:'A lighter, thinner take on the wayfarer. Great first pair, easy on the budget.',
+      colors:[C('Crystal / Grey','#cfd3d8','#40444b','#e6e8eb'),C('Tortoise / Brown','#7a4a24','#4a2f1d','#f0dcc3')] },
+    { id:11, name:'Lune', shape:'Round', price:2590, mrp:2590, tag:'', pol:false, rating:4.5,
+      desc:'Compact metal rounds with a slim bridge and soft nose pads. A quiet, minimal classic.',
+      colors:[C('Silver / Blue','#b9bcc2','#4a6a9a','#e0e6ef'),C('Gold / Brown','#c9a24b','#5a3d26','#efe0c2')] },
+    { id:12, name:'Noor', shape:'Cat-eye', price:3690, mrp:3690, tag:'New', pol:true, rating:4.9,
+      desc:'A dramatic, oversized butterfly cat-eye. Gradient lenses, runway attitude.',
+      colors:[C('White / Brown','#f1ece2','#6a4a30','#f6efe0'),C('Black / Gradient','#111113','#44464d','#e5e1da')] }
+  ];
+
+  /* ---------- SVG glasses generator ---------- */
+  let uid = 0;
+  const LENS = {
+    'Aviator': 'M46 34 Q88 24 130 34 Q134 80 102 96 Q70 102 52 74 Q44 56 46 34Z',
+    'Round': 'M48 58a40 40 0 1 0 80 0a40 40 0 1 0 -80 0Z',
+    'Cat-eye': 'M40 28 Q80 36 134 46 Q136 82 106 92 Q68 98 50 80 Q38 62 40 28Z',
+    'Wayfarer': 'M44 36 L134 34 Q138 70 118 86 Q96 94 62 86 Q44 72 44 36Z',
+    'Square': 'M52 36 H128 Q136 36 136 44 V76 Q136 92 120 92 H62 Q46 92 46 76 V46 Q46 36 52 36Z'
+  };
+  const THIN = { 'Aviator':3.2, 'Round':3.2 };
+  function glasses(shape, frame, lens) {
+    const id = 'g' + (++uid), sw = THIN[shape] || 7.5, p = LENS[shape];
+    const mirrored = `<g transform="translate(300 0) scale(-1 1)"><path d="${p}" fill="url(#${id})" stroke="${frame}" stroke-width="${sw}" stroke-linejoin="round"/><path d="${p}" fill="url(#${id}h)" opacity=".55"/></g>`;
+    const bridgeY = shape === 'Cat-eye' ? 50 : 44;
+    return `<svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+      <defs>
+        <linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lens}" stop-opacity=".95"/><stop offset="1" stop-color="${lens}" stop-opacity=".72"/></linearGradient>
+        <linearGradient id="${id}h" x1="0" y1="0" x2="1" y2="1"><stop offset=".15" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path d="M${shape==='Cat-eye'?38:44} 40 L8 48 Q4 52 6 70" fill="none" stroke="${frame}" stroke-width="${Math.max(sw-1,3)}" stroke-linecap="round"/>
+      <path d="M${shape==='Cat-eye'?262:256} 40 L292 48 Q296 52 294 70" fill="none" stroke="${frame}" stroke-width="${Math.max(sw-1,3)}" stroke-linecap="round"/>
+      <path d="M128 ${bridgeY} Q150 ${bridgeY-12} 172 ${bridgeY}" fill="none" stroke="${frame}" stroke-width="${sw}" stroke-linecap="round"/>
+      <path d="${p}" fill="url(#${id})" stroke="${frame}" stroke-width="${sw}" stroke-linejoin="round"/>
+      <path d="${p}" fill="url(#${id}h)" opacity=".55"/>
+      ${mirrored}
+    </svg>`;
+  }
+
+  /* ---------- state ---------- */
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem('aqve_cart') || '[]'); } catch(e){}
+  let promo = null;
+  try { promo = localStorage.getItem('aqve_promo'); } catch(e){}
+  let filter = 'All', query = '', sortBy = 'feat';
+  const pick = {}; // product id -> color index on cards
+  const save = () => { try { localStorage.setItem('aqve_cart', JSON.stringify(cart)); promo ? localStorage.setItem('aqve_promo', promo) : localStorage.removeItem('aqve_promo'); } catch(e){} };
+  const byId = id => PRODUCTS.find(p => p.id === id);
+
+  /* ---------- hero + strip ---------- */
+  $('#heroArt').insertAdjacentHTML('beforeend', glasses('Aviator', '#14110f', '#2a2118'));
+  const perks = ['Polarized lenses','UV400 protection','Free shipping over ₹3,999','30-day returns','2-year warranty','Hard case included'];
+  $('#strip').innerHTML = [...perks, ...perks].map(t => `<span>${t}</span>`).join('');
+
+  /* ---------- shop ---------- */
+  const shapes = ['All', ...new Set(PRODUCTS.map(p => p.shape))];
+  function renderChips() {
+    $('#chips').innerHTML = shapes.map(s => `<button class="chip ${s===filter?'active':''}" data-shape="${s}" role="tab" aria-selected="${s===filter}">${s}</button>`).join('');
+  }
+  function renderGrid() {
+    let list = PRODUCTS.filter(p => (filter==='All' || p.shape===filter) && (p.name+' '+p.shape+' '+p.colors.map(c=>c.name).join(' ')).toLowerCase().includes(query.toLowerCase()));
+    if (sortBy==='low') list.sort((a,b)=>a.price-b.price);
+    if (sortBy==='high') list.sort((a,b)=>b.price-a.price);
+    if (sortBy==='name') list.sort((a,b)=>a.name.localeCompare(b.name));
+    $('#resultCount').textContent = list.length + (list.length===1?' style':' styles');
+    if (!list.length) { $('#grid').innerHTML = '<div class="empty">No frames match that search. Try another shape or clear the filter.</div>'; return; }
+    $('#grid').innerHTML = list.map(p => {
+      const ci = pick[p.id] || 0, c = p.colors[ci];
+      return `<article class="card" data-id="${p.id}">
+        <div class="card-img" style="background:${c.bg}" tabindex="0" role="button" aria-label="Quick view ${p.name}" data-quick="${p.id}">
+          ${p.tag?`<span class="tag ${p.tag==='Sale'?'sale':''}">${p.tag}</span>`:''}
+          ${glasses(p.shape, c.frame, c.lens)}
+          <span class="quick">Quick view</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top"><h3>${p.name}</h3><span class="price">${money(p.price)}${p.mrp>p.price?`<s>${money(p.mrp)}</s>`:''}</span></div>
+          <div class="shape">${p.shape}${p.pol?' · Polarized':''} · ★ ${p.rating}</div>
+          <div class="swatches">${p.colors.map((x,i)=>`<button class="sw ${i===ci?'on':''}" style="background:linear-gradient(135deg,${x.frame} 50%,${x.lens} 50%)" data-sw="${p.id}:${i}" aria-label="${x.name}" title="${x.name}"></button>`).join('')}</div>
+          <button class="btn" data-add="${p.id}">Add to cart</button>
+        </div>
+      </article>`;
+    }).join('');
+  }
+  $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-shape]'); if (!b) return; filter = b.dataset.shape; renderChips(); renderGrid(); });
+  $('#search').addEventListener('input', e => { query = e.target.value.trim(); renderGrid(); });
+  $('#sort').addEventListener('change', e => { sortBy = e.target.value; renderGrid(); });
+  $('#searchJump').addEventListener('click', () => { $('#shop').scrollIntoView({behavior:'smooth'}); setTimeout(()=>$('#search').focus(), 500); });
+  $$('.foot [data-f]').forEach(a => a.addEventListener('click', () => { filter = a.dataset.f; renderChips(); renderGrid(); }));
+
+  $('#grid').addEventListener('click', e => {
+    const sw = e.target.closest('[data-sw]');
+    if (sw) { const [id,i] = sw.dataset.sw.split(':').map(Number); pick[id] = i; renderGrid(); return; }
+    const add = e.target.closest('[data-add]');
+    if (add) { const id = +add.dataset.add; addToCart(id, pick[id]||0); return; }
+    const q = e.target.closest('[data-quick]');
+    if (q) openProduct(+q.dataset.quick);
+  });
+  $('#grid').addEventListener('keydown', e => { if ((e.key==='Enter'||e.key===' ') && e.target.dataset.quick) { e.preventDefault(); openProduct(+e.target.dataset.quick); } });
+
+  /* ---------- cart ---------- */
+  function addToCart(id, ci, qty = 1) {
+    const ex = cart.find(i => i.id===id && i.ci===ci);
+    ex ? ex.qty += qty : cart.push({ id, ci, qty });
+    save(); renderCart(); toast(`${byId(id).name} added to cart`);
+  }
+  function totals() {
+    const sub = cart.reduce((s,i)=>s+byId(i.id).price*i.qty,0);
+    const disc = promo==='AQVE10' ? sub*0.10 : 0;
+    const after = sub - disc;
+    const ship = cart.length===0 ? 0 : (after>=FREE_SHIP ? 0 : SHIP_FEE);
+    return { sub, disc, ship, total: after+ship, after };
+  }
+  function renderCart() {
+    const n = cart.reduce((s,i)=>s+i.qty,0);
+    $('#cartCount').textContent = n; $('#cartCount').hidden = n===0;
+    const t = totals();
+    if (!cart.length) {
+      $('#items').innerHTML = '<div class="cart-empty"><p style="font-family:var(--display);font-size:1.6rem;color:var(--ink)">Your cart is empty</p><p style="margin:.4rem 0 1.2rem">The sun is out. Your eyes deserve better.</p><button class="btn" id="startShop">Browse frames</button></div>';
+      $('#cartFoot').hidden = true; $('#shipBox').hidden = true; return;
+    }
+    $('#cartFoot').hidden = false; $('#shipBox').hidden = false;
+    $('#items').innerHTML = cart.map((it,idx) => {
+      const p = byId(it.id), c = p.colors[it.ci];
+      return `<div class="item">
+        <div class="thumb" style="background:${c.bg}">${glasses(p.shape,c.frame,c.lens)}</div>
+        <div><h4>${p.name}</h4><small>${c.name}</small><small>${money(p.price)}</small>
+          <div class="qty"><button data-dec="${idx}" aria-label="Decrease">−</button><span>${it.qty}</span><button data-inc="${idx}" aria-label="Increase">+</button></div></div>
+        <div style="text-align:right"><b>${money(p.price*it.qty)}</b><button class="rm" data-rm="${idx}">Remove</button></div>
+      </div>`;
+    }).join('');
+    const left = FREE_SHIP - t.after;
+    $('#shipBox').innerHTML = left>0
+      ? `Add <b>${money(left)}</b> more for free shipping<div class="bar"><i style="width:${Math.min(100,t.after/FREE_SHIP*100)}%"></i></div>`
+      : `<b style="color:var(--ok)">You've unlocked free shipping 🎉</b><div class="bar"><i style="width:100%"></i></div>`;
+    $('#subT').textContent = money(t.sub);
+    $('#discRow').hidden = !t.disc; $('#discT').textContent = '− ' + money(t.disc);
+    $('#shipT').textContent = t.ship ? money(t.ship) : 'Free';
+    $('#totT').textContent = money(t.total);
+    if (promo==='AQVE10') { $('#promoMsg').textContent = 'AQVE10 applied — 10% off'; $('#promoMsg').className = 'hint ok'; }
+  }
+  $('#items').addEventListener('click', e => {
+    const g = a => e.target.closest(a);
+    if (g('#startShop')) { closeAll(); location.hash = '#shop'; return; }
+    let b;
+    if ((b = g('[data-inc]'))) cart[+b.dataset.inc].qty++;
+    else if ((b = g('[data-dec]'))) { const i = cart[+b.dataset.dec]; i.qty > 1 ? i.qty-- : cart.splice(+b.dataset.dec,1); }
+    else if ((b = g('[data-rm]'))) cart.splice(+b.dataset.rm,1);
+    else return;
+    save(); renderCart();
+  });
+  $('#promoBtn').addEventListener('click', () => {
+    const v = $('#promoIn').value.trim().toUpperCase();
+    if (v==='AQVE10') { promo = v; save(); renderCart(); }
+    else { promo = null; save(); renderCart(); $('#promoMsg').textContent = v ? 'That code isn’t valid.' : 'Enter a code first.'; $('#promoMsg').className = 'hint'; }
+  });
+
+  /* ---------- overlays ---------- */
+  const overlay = $('#overlay');
+  function openDrawer() { $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden','false'); overlay.classList.add('show'); document.body.style.overflow='hidden'; }
+  function closeAll() {
+    $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden','true');
+    $$('.modal').forEach(m => m.classList.remove('open'));
+    overlay.classList.remove('show'); document.body.style.overflow='';
+  }
+  $('#cartBtn').addEventListener('click', openDrawer);
+  $('#closeCart').addEventListener('click', closeAll);
+  overlay.addEventListener('click', closeAll);
+  $$('.modal').forEach(m => m.addEventListener('click', e => { if (e.target===m || e.target.closest('[data-close]')) closeAll(); }));
+  document.addEventListener('keydown', e => { if (e.key==='Escape') closeAll(); });
+  $('#menuBtn').addEventListener('click', () => $('#mobileNav').classList.toggle('open'));
+  $$('#mobileNav a').forEach(a => a.addEventListener('click', () => $('#mobileNav').classList.remove('open')));
+
+  /* ---------- product modal ---------- */
+  function openProduct(id) {
+    const p = byId(id); let ci = pick[id] || 0, qty = 1;
+    const draw = () => {
+      const c = p.colors[ci];
+      $('#pdBody').innerHTML = `
+        <div class="pd-img" style="background:${c.bg}">${glasses(p.shape,c.frame,c.lens)}</div>
+        <div class="pd-info">
+          <span class="eyebrow">${p.shape} · ★ ${p.rating}</span>
+          <h2>${p.name}</h2>
+          <div class="price" style="font-size:1.3rem">${money(p.price)}${p.mrp>p.price?`<s>${money(p.mrp)}</s>`:''}</div>
+          <p class="desc">${p.desc}</p>
+          <div><div class="lbl">Colour — ${c.name}</div>
+            <div class="swatches" style="margin-top:.5rem">${p.colors.map((x,i)=>`<button class="sw ${i===ci?'on':''}" style="width:30px;height:30px;background:linear-gradient(135deg,${x.frame} 50%,${x.lens} 50%)" data-c="${i}" aria-label="${x.name}"></button>`).join('')}</div></div>
+          <ul class="specs"><li>${p.pol?'Polarized':'Tinted'} lenses</li><li>UV400 protection</li><li>Bio-acetate / alloy</li><li>Hard case + cloth</li></ul>
+          <div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:auto">
+            <div class="qty" style="margin:0"><button data-q="-1" aria-label="Decrease">−</button><span>${qty}</span><button data-q="1" aria-label="Increase">+</button></div>
+            <button class="btn" style="flex:1" data-addm>Add to cart</button>
+          </div>
+        </div>`;
+    };
+    draw();
+    $('#pdBody').onclick = e => {
+      const c = e.target.closest('[data-c]'), q = e.target.closest('[data-q]');
+      if (c) { ci = +c.dataset.c; pick[id] = ci; draw(); renderGrid(); }
+      else if (q) { qty = Math.max(1, Math.min(10, qty + +q.dataset.q)); draw(); }
+      else if (e.target.closest('[data-addm]')) { addToCart(id, ci, qty); closeAll(); openDrawer(); }
+    };
+    $('#pModal').classList.add('open'); overlay.classList.add('show'); document.body.style.overflow='hidden';
+  }
+
+  /* ---------- checkout ---------- */
+  $('#checkoutBtn').addEventListener('click', () => {
+    if (!cart.length) return;
+    const t = totals();
+    $('#coBody').innerHTML = `<div class="co">
+      <form class="form" id="coForm" novalidate>
+        <h2>Checkout</h2>
+        <label>Full name<input type="text" name="name" required autocomplete="name"></label>
+        <div class="two">
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Phone<input type="tel" name="phone" required autocomplete="tel" inputmode="numeric"></label>
+        </div>
+        <label>Address<input type="text" name="addr" required autocomplete="street-address"></label>
+        <div class="two">
+          <label>City<input type="text" name="city" required autocomplete="address-level2"></label>
+          <label>PIN code<input type="text" name="pin" required inputmode="numeric" maxlength="6" autocomplete="postal-code"></label>
+        </div>
+        <div class="lbl" style="margin-top:.4rem">Payment</div>
+        <div class="pay">
+          <label><input type="radio" name="pay" value="UPI" checked><span>UPI</span></label>
+          <label><input type="radio" name="pay" value="Card"><span>Card</span></label>
+          <label><input type="radio" name="pay" value="COD"><span>Cash on delivery</span></label>
+        </div>
+        <div class="hint" id="coErr" style="color:#b3261e" role="alert"></div>
+        <button class="btn block" type="submit">Place order · ${money(t.total)}</button>
+        <div class="hint">Demo store — no payment is taken and nothing is sent anywhere.</div>
+      </form>
+      <div class="summary">
+        <div class="lbl">Order summary</div>
+        ${cart.map(i=>{const p=byId(i.id);return `<div class="li"><span>${p.name} · ${p.colors[i.ci].name} × ${i.qty}</span><span>${money(p.price*i.qty)}</span></div>`}).join('')}
+        <hr style="border:0;border-top:1px solid var(--line)">
+        <div class="li"><span>Subtotal</span><span>${money(t.sub)}</span></div>
+        ${t.disc?`<div class="li"><span>Discount (AQVE10)</span><span>− ${money(t.disc)}</span></div>`:''}
+        <div class="li"><span>Shipping</span><span>${t.ship?money(t.ship):'Free'}</span></div>
+        <div class="li" style="font-weight:600;font-size:1rem"><span>Total</span><span>${money(t.total)}</span></div>
+      </div></div>`;
+    $('#drawer').classList.remove('open');
+    $('#coModal').classList.add('open');
+    $('#coForm').addEventListener('submit', placeOrder);
+  });
+  function placeOrder(e) {
+    e.preventDefault();
+    const f = e.target, v = n => f.elements[n].value.trim(), err = $('#coErr');
+    if (!v('name') || !v('addr') || !v('city')) return err.textContent = 'Please fill in your name, address and city.';
+    if (!/^\S+@\S+\.\S+$/.test(v('email'))) return err.textContent = 'Please enter a valid email address.';
+    if (!/^\d{10}$/.test(v('phone').replace(/\D/g,'').slice(-10)) || v('phone').replace(/\D/g,'').length < 10) return err.textContent = 'Please enter a valid 10-digit phone number.';
+    if (!/^\d{6}$/.test(v('pin'))) return err.textContent = 'PIN code should be 6 digits.';
+    const t = totals(), no = 'AQ' + Date.now().toString().slice(-8);
+    cart = []; promo = null; save(); renderCart();
+    $('#coBody').innerHTML = `<div class="done"><div class="tick">✓</div><h2>Thank you, ${v('name').split(' ')[0]}.</h2>
+      <p>Order <b>${no}</b> is confirmed. We'll email ${v('email')} with tracking once it ships. ${f.elements.pay.value==='COD'?'Please keep '+money(t.total)+' ready on delivery.':''}</p>
+      <button class="btn" id="doneBtn">Continue shopping</button></div>`;
+    $('#doneBtn').addEventListener('click', closeAll);
+  }
+
+  /* ---------- newsletter ---------- */
+  $('#newsForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#newsEmail').value.trim(), m = $('#newsMsg');
+    if (!/^\S+@\S+\.\S+$/.test(v)) { m.textContent = 'Please enter a valid email.'; return; }
+    m.textContent = 'Welcome to AQVÈ — use code AQVE10 at checkout.'; $('#newsEmail').value = '';
+  });
+
+  /* ---------- toast ---------- */
+  let tt;
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('show'), 1800); }
+
+  renderChips(); renderGrid(); renderCart();
+})();
+</script>
+</body>
+</html>
